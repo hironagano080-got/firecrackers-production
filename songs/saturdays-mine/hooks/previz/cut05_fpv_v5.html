@@ -3,7 +3,7 @@
 <script src="package/build/three.min.js"></script></head><body><canvas id="cv" width="720" height="1280"></canvas>
 <script>
 // 座標: ステージ前端 z=0、ステージ奥は z<0、客席は z>0。カメラは -z 方向を見る（画面右=+x）
-const W=720,H=1280,DUR=5.0,BEAT=60/201.1,PH=0.04; // PH: 最初の拍（クラッシュ）
+const W=720,H=1280,DUR=5.0,BEAT=60/201.1,PH=0.51; // PH: 最初の拍（9.64のクラッシュ＝生成動画の0.47秒）
 const cv=document.getElementById('cv');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
@@ -118,14 +118,14 @@ function render(t){const {b,frac,n}=beatF(t);
     const c=COLS[(Math.floor(o.i/2)+n*(o.grp?1:3))%4];o.mat.color.setHex(c);
     o.mat.opacity=lit?(o.aud?.08:.13)*env:0;
     if(o.sl){o.sl.color.setHex(c);o.sl.intensity=lit?4.0*env:0;}});
-  strobe.intensity=t<.08?2.5*(1-t/.08):0; // クラッシュの瞬間のストロボ
+  strobe.intensity=(t>=.47&&t<.55)?2.5*(1-(t-.47)/.08):0; // クラッシュの瞬間のストロボ
   // バンドの縦ノリ（Ronnie ≧ Simon ≫ Ash）
   const bounce=(amp,sh)=>Math.abs(Math.sin((b+sh)*Math.PI))*amp;
   const B=band;B.jamie.userData.up.position.y=.86-bounce(.04,0);B.jamie.userData.hd.rotation.x=.08;
   B.simon.userData.up.position.y=.86-bounce(.07,.1);B.simon.userData.hd.rotation.x=bounce(.45,.1)-.1;
   B.ash.userData.up.position.y=.86-bounce(.03,.2);B.ash.userData.hd.rotation.x=bounce(.25,.2);
   B.ronnie.userData.up.rotation.x=bounce(.18,.05)-.05;B.ronnie.userData.hd.rotation.x=bounce(.5,.05)-.15;
-  crash.rotation.x=t<.6?Math.sin(t*30)*.25*(1-t/.6):0;
+  {const tc=t-.47;crash.rotation.x=(tc>=0&&tc<.6)?Math.sin(tc*30)*.25*(1-tc/.6):0;}
   // 観客が跳ねる
   aud.forEach(a=>{a.g.position.y=Math.abs(Math.sin((b*.5)*Math.PI+a.ph))*.12;a.arms.forEach((ar,k)=>{ar.rotation.x=Math.sin(b*Math.PI+a.ph)*.3;})});
   // カメラ

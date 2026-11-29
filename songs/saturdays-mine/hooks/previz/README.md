@@ -53,3 +53,4 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 ## ⑦⑧まとめ v8（2026-11-30, cut07-08_flyout_v8.html）
 - Hiro：v7（18.76）は少し早い→キメを18.92（生成2.48秒、音源で全体が戻る瞬間）へ。Hiroは「全員のキメが合っていれば編集で調整できる」とのこと
 - ref: https://drive.google.com/file/d/1iZ7l3z3BO8nzFR6WxCts905lR7uWGNeg/view ／ withsong: https://drive.google.com/file/d/1WziTKLJtlcsaeHXxAfiGB-G196ZdnLHe/view
+- 訂正（2026-11-30）：v5〜v8でカメラが越えるのはJamieの**右肩**（x=-0.75。Jamieは+zを向いているので右手側が-x、後ろから見て画面の右）。v5の説明の「左肩」は誤り。振り返りは右回り

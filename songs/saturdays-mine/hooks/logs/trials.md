@@ -87,3 +87,8 @@
 - 判定（Hiro 2026-11-29）: 採用。編集で1.25倍に切り取る（元の720×1280から576×1024を x=144, y=256 で切り出し、1080×1920へ）。尺は縮めない（4.06秒・60fps・生成音声のまま）
 - 切り取り済み: SM_hook_cut06_T09_crop125.mp4 https://drive.google.com/file/d/1MIiub4mLVc_FOTCSY-aeu7FDMzhaOsKH/view （高画質版は /mnt/project-files/saturdays-mine/hooks/SM_hook_cut06_T09_crop125_full.mp4）
 - 学び: 参照動画は照明だけの参考と書いても、構図（被写体の大きさ）も引き継がれる。プレビズの構図は参照画像に合わせて作る
+
+## ⑦ 参照画像 2026-11-30
+- ⑦-1.png（cut07_images_v2.md）：シンバルが左右上の手前、Jamieの真後ろが中央。採用
+- ⑦-2.png：4人全員、RonnieはJamieの左奥、火花4本、Simonは膝を落として笑顔、Jamieは叫ぶ。Ashのヘッドは振り下ろしていない、Ronnieは片手だけ上げている（動画のキメで動かす）。採用
+- 次：prompts/cut07_prompt_v3.md で生成

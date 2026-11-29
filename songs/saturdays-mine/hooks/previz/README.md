@@ -49,3 +49,7 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 - Hiro確認：「Phone!」の頭＝キメはブレイク明けの再突入（本編約18.76。音源では18.76にキック、18.92で全体が戻る）。v4で19.64に移したのは誤解だった
 - 変更：キメの動き・白ストロボ・全灯・火花を18.76（生成2.32秒）に。反転はv6のまま18.14で終わり、「up」（18.5ごろ）には4人全員が映っている。キメの後は20.00まで火花と全員を保つ
 - ref: https://drive.google.com/file/d/1wI9fQOAHBRz3Fr6iI-WCp0d7dsPU6UKi/view ／ withsong: https://drive.google.com/file/d/1RCtmZSaL4QvptvvPg5PK65sK5f9jmmCM/view
+
+## ⑦⑧まとめ v8（2026-11-30, cut07-08_flyout_v8.html）
+- Hiro：v7（18.76）は少し早い→キメを18.92（生成2.48秒、音源で全体が戻る瞬間）へ。Hiroは「全員のキメが合っていれば編集で調整できる」とのこと
+- ref: https://drive.google.com/file/d/1iZ7l3z3BO8nzFR6WxCts905lR7uWGNeg/view ／ withsong: https://drive.google.com/file/d/1WziTKLJtlcsaeHXxAfiGB-G196ZdnLHe/view

@@ -70,3 +70,9 @@
 - プロンプト: prompts/cut05_prompt_v5c.md
 - 参照: @動画1=SM_hook_cut05_previz_ref_v5d.mp4。他はSM-T04と同じ
 - 判定: （生成待ち）
+
+## SM-T08 ⑥ v2（ファイル名指定・リップシンク）2026-11-29
+- 入力: prompts/cut06_prompt_v2.md、⑥-1.png、SM_hook_cut06_14.17-18.17s.mp3（参照はファイル名で指定）
+- 結果: 顔は⑥-1.pngのJamieのまま、歌ってはいる → ファイル名での指定は通じたとみられる（照明以外は問題の指摘なし）
+- 問題（Hiro）: 照明が大人しく、映像にメリハリがない。灯体の色が少し変わる程度
+- 次: 照明を激しく明滅させるプレビズ（previz/cut06_lighting_v1.html）を作り、prompts/cut06_prompt_v3.md で参照動画として渡す

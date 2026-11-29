@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SM cut06 lighting previz</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script src="package/build/three.min.js"></script></head><body><canvas id="cv" width="720" height="1280"></canvas>
+<script>
+// ⑥ 照明プレビズ：Jamie単独・固定カメラ。生成0秒＝本編14.17。使うのは0〜2.77秒
+// 拍：キック 0.125+n*B、スネア 0.275+n*B（B=60/201.1）。灯体は動かさず、明滅と色だけ
+const W=720,H=1280,B=60/201.1,KICK=0.125,SN=0.275;
+const cv=document.getElementById('cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.3;
+const S=new THREE.Scene();S.background=new THREE.Color(0x010102);S.fog=new THREE.FogExp2(0x0a090c,0.05);
+const cam=new THREE.PerspectiveCamera(72,W/H,0.03,60);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
+const add=(m,x,y,z)=>{m.position.set(x,y,z);S.add(m);return m};
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+const cyl=(r1,r2,h,m,s=12)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s),m);
+const sph=(r,m)=>new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);
+const SH=1.0,SD=3.4;
+add(box(9.6,SH,SD,M(0x1b1714)),0,SH/2,-SD/2);
+add(box(9.6,5,.1,M(0x060606)),0,2.5,-SD-.05);
+const truss=M(0x2a2a2c,{metalness:.6,roughness:.4});
+add(box(9.6,.12,.12,truss),0,4.35,-.3);add(box(9.6,.12,.12,truss),0,3.95,-SD+.4);
+const amp=M(0x151515);add(box(.8,1.4,.5,amp),-1.9,SH+.7,-2.6);add(box(.7,.5,.4,amp),-.9,SH+.25,-.1);
+// Jamie（簡易）：客席(+z)を向く。カメラは右斜め前（客席から見て右＝+x）
+const J=new THREE.Group();J.position.set(0,SH,-.9);J.rotation.y=-.15;S.add(J);
+const legs=[];for(const s of[-1,1]){const l=cyl(.08,.07,.85,M(0x4a6a90));l.position.set(s*.11,.43,0);J.add(l);}
+const up=new THREE.Group();up.position.y=.86;J.add(up);
+const torso=box(.42,.6,.24,M(0xe8e0d0));torso.position.y=.3;up.add(torso);
+const hd=new THREE.Group();hd.position.y=.72;up.add(hd);
+hd.add(sph(.12,M(0xd8a888)));{const ns=sph(.03,M(0xd8a888));ns.position.set(0,-.01,.12);hd.add(ns);}const hr=sph(.16,M(0xa07a48));hr.scale.set(1.05,.85,1);hr.position.set(0,.05,-.01);hd.add(hr);
+const arms=[];for(const s of[-1,1]){const a=cyl(.05,.045,.55,M(0xe0b090));a.position.set(s*.26,.25,.12);a.rotation.x=-1.0;up.add(a);arms.push(a);}
+const gt=new THREE.Group();const gb=box(.36,.42,.07,M(0xb06a20,{roughness:.4}));gt.add(gb);const nk=box(.6,.06,.06,M(0x3a2a1a));nk.position.x=-.4;gt.add(nk);gt.rotation.z=.35;gt.position.set(0,.45-.86+.86*0+.0,.22);gt.position.y=.0;up.add(gt);gt.position.set(.02,.02,.2);
+add(cyl(.012,.012,1.6,M(0x111111)),.05,SH+.8,-.45);const mic=add(cyl(.02,.03,.16,M(0x222222)),.05,SH+1.6,-.5);mic.rotation.x=1.2;
+
+// 照明
+S.add(new THREE.AmbientLight(0x141420,.45));
+const COLS=[0xff1530,0x1a40ff,0xff10c8,0x10ff50,0x9a20ff,0xffffff];
+const coneGeo=new THREE.ConeGeometry(1,1,28,1,true);coneGeo.translate(0,-.5,0);
+const beams=[];
+function fixture(x,y,z,rx,rz,len,w,i,withLight){add(cyl(.13,.16,.26,M(0x111111,{metalness:.5})),x,y+.06,z);
+  const lens=add(new THREE.Mesh(new THREE.CircleGeometry(.16,20),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0})),x,y-.08,z);lens.rotation.set(rx-Math.PI/2,0,rz);
+  const mat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const cone=new THREE.Mesh(coneGeo,mat);cone.scale.set(w,len,w);cone.position.set(x,y,z);cone.rotation.set(rx,0,rz);S.add(cone);
+  let sl=null;if(withLight){sl=new THREE.SpotLight(0xffffff,0,12,.35,.5,1.2);sl.position.set(x,y,z);S.add(sl);S.add(sl.target);const d=new THREE.Vector3(0,-1,0).applyEuler(cone.rotation);sl.target.position.set(x+d.x*5,y+d.y*5,z+d.z*5);}
+  beams.push({cone,mat,lens,sl,i,grp:i%2});}
+// 奥の鉄骨に10灯（画面の上に並んで見える）、前の鉄骨に6灯、床置きの後ろ向き4灯（Jamieの背後から光の筋）
+for(let i=0;i<10;i++)fixture(-4.2+i*.95,3.75,-SD+.4,-.15-(i%3)*.08,(i%2?1:-1)*(.2+(i%4)*.1),7,.75,i,i%3==0);
+for(let i=0;i<6;i++)fixture(-3+i*1.2,4.15,-.3,.25,(i%2?1:-1)*.3,6,.7,i+10,true);
+for(let i=0;i<4;i++){const x=-2.4+i*1.6;add(cyl(.14,.16,.25,M(0x111111)),x,SH+.12,-SD+.3);fixture(x,SH+.3,-SD+.3,Math.PI-.55,(i%2?1:-1)*.25,6,.55,i+16,false);}
+// 顔のキーライト：向かって左（客席側）から青、右（奥）から赤。拍ごとに交互に強く当たる
+const keyL=new THREE.SpotLight(0x2040ff,0,8,.5,.4,1.2);keyL.position.set(-1.6,3.6,.8);keyL.target.position.set(0,2.5,-.9);S.add(keyL);S.add(keyL.target);
+const keyR=new THREE.SpotLight(0xff1530,0,8,.5,.4,1.2);keyR.position.set(1.6,3.4,-1.6);keyR.target.position.set(0,2.5,-.9);S.add(keyR);S.add(keyR.target);
+const back=new THREE.SpotLight(0xffffff,0,10,.7,.4,1);back.position.set(-.3,4.3,-3);back.target.position.set(0,2.3,-.8);S.add(back);S.add(back.target);
+const strobe=new THREE.PointLight(0xffffff,0,25,1.2);strobe.position.set(.8,3.2,1.2);S.add(strobe);
+
+const dec=(x,tau)=>x<0?0:Math.exp(-x/tau);
+function render(t){
+  const kb=(t-KICK)/B,n=Math.floor(kb),kf=t-(KICK+n*B);         // 直前のキックからの経過秒
+  const sn=Math.floor((t-SN)/B),sf=t-(SN+sn*B);                   // 直前のスネアからの経過秒
+  const bar=((n%4)+4)%4, chop=(bar===3);                          // 小節の4拍目は全灯チョップ
+  const hit=(t<.09)||(t>=2.62&&t<2.71);                           // 0秒と「No one's」の頭で白ストロボ
+  const kick=dec(kf,.11), snare=dec(sf,.07);
+  beams.forEach(o=>{let a;
+    if(chop){a=(Math.floor(kf/(B/4))%2===0)?1:0;}                   // 16分で全灯パパパッ
+    else a=(o.grp===((n%2)+2)%2)?(.25+.75*kick):0;                   // 10灯ずつ拍で入れ替わり、点いた瞬間が一番強い
+    if(hit)a=.8;
+    const c=hit?0xffffff:(chop?COLS[(n+o.i)%5]:COLS[(Math.floor(o.i/3)+n*2+o.grp)%5]);
+    o.mat.color.setHex(c);o.mat.opacity=a*(o.i>=16?.24:.2);o.lens.material.color.setHex(c);o.lens.material.opacity=a;
+    if(o.sl){o.sl.color.setHex(c);o.sl.intensity=a*5;}});
+  const even=((n%2)+2)%2===0;
+  keyL.intensity=(even?(.35+3.2*kick):.35)*(chop?(Math.floor(kf/(B/4))%2?0:1.4):1);
+  keyR.intensity=(!even?(.35+3.2*kick):.35)*(chop?(Math.floor(kf/(B/4))%2?1.4:0):1);
+  back.intensity=.6+4.5*snare;
+  strobe.intensity=hit?2.2:0;
+  // Jamieの動き：拍で上半身が小さく上下、ストローク
+  const ph=kb*Math.PI;up.position.y=.86-Math.abs(Math.sin(ph))*.03;hd.rotation.x=.05+Math.abs(Math.sin(ph))*.05;hd.rotation.y=.15;
+  arms[1].rotation.x=-1.0-Math.sin(kb*2*Math.PI)*.35;
+  const c=[1.15,2.5,.3],tg=[-1.4,2.6,-1.3];cam.position.set(...c);cam.lookAt(...tg);
+  R.render(S,cam);}
+window.__seek=t=>render(t);render(0);
+</script></body></html>

@@ -60,14 +60,14 @@
 
 ## SM-T06 2026-11-29 ⑤ FPVフライイン（プレビズの観客を作り込み）
 
-- プロンプト: prompts/cut05_prompt_v5c.md
+- プロンプト: prompts/cut05_prompt_v5d.md（v5cと同じ中身で、参照をファイル名で指定。2026-11-29出し直し）
 - 参照: @動画1=SM_hook_cut05_previz_ref_v5c.mp4（観客を作り込んだ版）。他はSM-T04と同じ
 - 判定: 不採用見込み（Hiro：観客が多すぎて、プロンプトをどれだけ縛っても無理そう）
 - 次に変えること: 観客を減らして単純な形に（previz v5d）→ SM-T07
 
 ## SM-T07 2026-11-29 ⑤ FPVフライイン（観客を減らして単純化）
 
-- プロンプト: prompts/cut05_prompt_v5c.md
+- プロンプト: prompts/cut05_prompt_v5d.md（v5cと同じ中身で、参照をファイル名で指定。2026-11-29出し直し）
 - 参照: @動画1=SM_hook_cut05_previz_ref_v5d.mp4。他はSM-T04と同じ
 - 判定: （生成待ち）
 

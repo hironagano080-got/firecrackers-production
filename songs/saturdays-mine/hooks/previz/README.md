@@ -40,3 +40,7 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 - 左肩越しにしたのは、終点で①と同じくRonnieがJamieの左（向かって左）に見えるようにするため
 - 立ち位置：Ash x=-1.7、Simon x=+1.7（①に合わせて詰めた）、Jamie中央、Ronnieは中央奥
 - ref: https://drive.google.com/file/d/1PdrzVHmb7MkRV_b6qMyx1LHdRvO0b6wi/view ／ withsong: https://drive.google.com/file/d/1tZZJVLxDR7LMcINWby5kHj80U4ct3q3l/view
+
+## ⑦⑧まとめ v6（2026-11-30, cut07-08_flyout_v6.html）
+- Hiro：「わずかに遅い。18.5かな」→「up」は18.5ごろ。反転を本編17.39〜18.14に前倒しし、18.2ごろから4人全員が安定して映る。他はv5と同じ
+- ref: https://drive.google.com/file/d/1EAO_Mj3f5c8-4beVZ-11UJVkE_8RZ-K-/view ／ withsong: https://drive.google.com/file/d/13IMSgHf9UMu_IZG7uk-AOcGru11BlnqP/view

@@ -21,3 +21,9 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 - 軌道は弧長基準＋単調3次補間で速さを連続に。向きは真下から水平へなめらかに起き上がる（回転なし、x=0のまま）
 - 観客は⑤ v5d式（数を減らし、頭と胴だけの暗い単純な形）
 - ref: https://drive.google.com/file/d/1dCHTe72oWPokj4mIIuPRX0IdE7tfoPVo/view ／ withsong: https://drive.google.com/file/d/1_WfP6Rl3xB0v39sBiFxHaaHHRUUihR8j/view
+
+## ⑦⑧まとめ v3（2026-11-30, cut07-08_flyout_v3.html）
+- Hiro決定：⑦と⑧を1カットにまとめる（本編16.94〜20.00、3.06秒）。生成4秒（本編16.44〜20.44）の0.5〜3.56秒を使う
+- 軌道：鉄骨の上から真下→降りながら起き上がり、シンバルの間でJamieの真後ろを水平に（約1.25秒）→右肩の上を越えて客席へ飛び出す→18.33のブレイク（バンドが一瞬止まる、照明も落ちる）の間に180度反転→18.76の「Phone!」の再突入で客席正面からバンド全体、白ストロボ＋ステージ前端の火花4本（約1.3秒）→ゆっくり下がって保持
+- 音源の測定：18.33〜18.72で低音がほぼ消える（ブレイク）、18.76でキック、18.92で全体が戻る
+- ref: https://drive.google.com/file/d/1iqWKkdHUxBTRiz1CAtRo_y8ZLL1ALqUX/view ／ withsong: https://drive.google.com/file/d/1jEhwq3ygqZk19rgNoyct8KT6b5di6gxJ/view

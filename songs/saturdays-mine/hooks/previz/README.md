@@ -27,3 +27,8 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 - 軌道：鉄骨の上から真下→降りながら起き上がり、シンバルの間でJamieの真後ろを水平に（約1.25秒）→右肩の上を越えて客席へ飛び出す→18.33のブレイク（バンドが一瞬止まる、照明も落ちる）の間に180度反転→18.76の「Phone!」の再突入で客席正面からバンド全体、白ストロボ＋ステージ前端の火花4本（約1.3秒）→ゆっくり下がって保持
 - 音源の測定：18.33〜18.72で低音がほぼ消える（ブレイク）、18.76でキック、18.92で全体が戻る
 - ref: https://drive.google.com/file/d/1iqWKkdHUxBTRiz1CAtRo_y8ZLL1ALqUX/view ／ withsong: https://drive.google.com/file/d/1jEhwq3ygqZk19rgNoyct8KT6b5di6gxJ/view
+
+## ⑦⑧まとめ v4（2026-11-30, cut07-08_flyout_v4.html）
+- Hiro指摘：「Phone!」の頭はほぼ曲の最後（19.64のクラッシュ）。花火が上がった瞬間に曲が終わるくらい。反転は肩の上を通り抜けたところから。降りる所はv3のままでよい
+- 変更：反転を本編18.06〜19.09（生成1.62〜2.65秒）に。19.64（生成3.20秒）で白ストロボ＋全灯＋火花4本。18.33〜18.72のブレイクは照明を落としたまま
+- ref: https://drive.google.com/file/d/1kkE1XosPr-cB7sAY6x06JlmKAhwFM6hl/view ／ withsong: https://drive.google.com/file/d/1RoPRIid70JdT4iBlqUdlZWwMyHeSvRQr/view

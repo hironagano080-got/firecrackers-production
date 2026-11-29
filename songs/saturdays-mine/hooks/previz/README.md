@@ -15,3 +15,9 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 | render.js | 書き出し用。`npm pack three@0.128.0` を展開した `package/` と同じ場所で `PAGE=cut07_drumdrop_v1.html node render.js <出力dir> 0,4 0.0333333`（PAGEを省くと cut05.html） → ffmpegで30fpsの動画に |
 
 書き出した動画はDrive（Saturday's mine → Hooks 1サビ）に置く。
+
+## ⑦ v2（2026-11-30, cut07_drumdrop_v2.html）
+- Hiroの修正：ドラムをステージ中央へ。鉄骨の上から真下→鉄骨の間を降りる→左右のシンバルの間を抜ける→Jamieの真後ろを水平に捉えて寄る。広角で、Jamieは画面のど真ん中、左右に暗い観客
+- 軌道は弧長基準＋単調3次補間で速さを連続に。向きは真下から水平へなめらかに起き上がる（回転なし、x=0のまま）
+- 観客は⑤ v5d式（数を減らし、頭と胴だけの暗い単純な形）
+- ref: https://drive.google.com/file/d/1dCHTe72oWPokj4mIIuPRX0IdE7tfoPVo/view ／ withsong: https://drive.google.com/file/d/1_WfP6Rl3xB0v39sBiFxHaaHHRUUihR8j/view

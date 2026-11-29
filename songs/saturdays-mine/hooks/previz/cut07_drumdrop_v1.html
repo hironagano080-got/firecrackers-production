@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SM cut05 FPV previz</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script src="package/build/three.min.js"></script></head><body><canvas id="cv" width="720" height="1280"></canvas>
+<script>
+// 座標: ステージ前端 z=0、ステージ奥は z<0、客席は z>0。カメラは -z 方向を見る（画面右=+x）
+const W=720,H=1280,DUR=4.0,BEAT=60/201.1,PH=0.10; // ⑦：生成0秒＝本編16.44。0.5秒＝16.94（フィルの頭・⑦の始まり）、1.57秒＝18.01（⑧へ）
+const cv=document.getElementById('cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
+const S=new THREE.Scene();S.background=new THREE.Color(0x020203);S.fog=new THREE.FogExp2(0x08070a,0.035);
+const cam=new THREE.PerspectiveCamera(88,W/H,0.03,80); // 広角
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
+const add=(m,x,y,z)=>{m.position.set(x,y,z);S.add(m);return m};
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+const cyl=(r1,r2,h,m,s=12)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s),m);
+const sph=(r,m)=>new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);
+
+// 会場（①-1準拠：横に広く前後に浅いステージ、黒カーテン、レンガ側壁、低い鉄骨天井）
+const SW=9.6,SD=3.4,SH=1.0,ROOM_W=11.5,CEIL=5.0;
+add(box(SW,SH,SD,M(0x1b1714)),0,SH/2,-SD/2);                 // ステージ
+add(box(ROOM_W,.02,26,M(0x0c0b0b)),0,0,8);                     // 客席の床
+add(box(SW,CEIL,.1,M(0x070707)),0,CEIL/2,-SD-.05);            // 黒カーテン
+for(const sx of[-1,1]){add(box(.2,CEIL,30,M(0x3a1f17)),sx*ROOM_W/2,CEIL/2,6);} // レンガ壁
+add(box(ROOM_W,.1,30,M(0x0d0c0b)),0,CEIL,6);                   // 天井
+const truss=M(0x2a2a2c,{metalness:.6,roughness:.4});
+for(const z of[-.3,-SD+.4,4,9]){add(box(ROOM_W,.12,.12,truss),0,4.35,z);}
+for(const sx of[-1,1])for(let z=-SD;z<14;z+=1.2)add(box(.08,.08,.08,truss),sx*4.6,4.35,z);
+// アンプ
+const amp=M(0x151515);
+add(box(.8,1.4,.5,amp),-3.9,SH+.7,-2.9);add(box(.7,.6,.45,amp),2.4,SH+.3,-2.6);add(box(.8,1.2,.5,amp),3.9,SH+.6,-2.9);
+add(box(.7,.5,.4,amp),-.9,SH+.25,-2.0); // モニター
+
+// 人物（簡易）
+function man(o){const g=new THREE.Group();const {shirt,pants,hair,skin=0xd8a888,big=1}=o;
+  const legs=new THREE.Group();g.add(legs);
+  for(const s of[-1,1]){const l=cyl(.08*big,.07*big,.85,M(pants));l.position.set(s*.11*big,.43,0);legs.add(l);}
+  const up=new THREE.Group();up.position.y=.86;g.add(up);
+  const t=box(.42*big,.6,.24*big,M(shirt));t.position.y=.3;up.add(t);
+  const hd=new THREE.Group();hd.position.y=.72;up.add(hd);
+  hd.add(sph(.12,M(skin)));const hr=sph(.15,M(hair));hr.scale.set(1,.85,1);hr.position.set(0,.05,.02);hd.add(hr);
+  for(const s of[-1,1]){const a=cyl(.05*big,.045,.55,M(o.arms?skin:shirt));a.position.set(s*.26*big,.25,.12);a.rotation.x=-1.0;up.add(a);}
+  g.userData={up,hd};return g}
+function guitar(c,len){const g=new THREE.Group();const b=box(.36,.42,.07,M(c,{roughness:.4}));g.add(b);const n=box(.06,.06,len,M(0x3a2a1a));n.position.set(0,.05,0);n.rotation.y=Math.PI/2;n.position.x=-len/2-.1;g.add(n);g.rotation.z=.35;return g}
+const band={};
+function place(name,x,z,o,inst){const m=man(o);m.position.set(x,SH,z);m.rotation.y=0;S.add(m);if(inst){inst.position.set(0,.45,.22);m.userData.up.add(inst);}band[name]=m;return m}
+place('ash',-3.0,-1.1,{shirt:0x111111,pants:0x151515,hair:0x0a0a0a},guitar(0x0d0d0d,.75));
+place('jamie',0,-.9,{shirt:0xe8e0d0,pants:0x4a6a90,hair:0xa07a48},guitar(0xb06a20,.6));
+place('simon',3.0,-1.1,{shirt:0x55603a,pants:0xa08058,hair:0x5a3a20},guitar(0x6a2a18,.6));
+const ron=place('ronnie',-1.3,-2.4,{shirt:0x2e2e30,pants:0x222222,hair:0x2a1a10,big:1.3,arms:true});ron.position.y=SH-.35; // 座り
+// ドラム
+const kit=new THREE.Group();kit.position.set(-1.3,SH,-1.85);S.add(kit);
+const bd=cyl(.32,.32,.4,M(0xd8cfc0),20);bd.rotation.x=Math.PI/2;bd.position.y=.32;kit.add(bd);
+for(const [x,y,z,r] of[[-.35,.75,.05,.15],[.3,.75,.05,.15],[.5,.5,-.2,.2]]){const t=cyl(r,r,.18,M(0x6a6a72,{metalness:.5}),16);t.position.set(x,y,z);kit.add(t);}
+const crash=cyl(.3,.3,.01,M(0xb89040,{metalness:.9,roughness:.3}),20);crash.position.set(-.98,2.28,-1.62);crash.rotation.set(-.25,0,.35);S.add(crash);
+const ride=cyl(.28,.28,.01,M(0xb89040,{metalness:.9,roughness:.3}),20);ride.position.set(-.36,2.2,-2.02);ride.rotation.set(-.2,0,-.3);S.add(ride);
+const hh=cyl(.2,.2,.03,M(0xb89040,{metalness:.9,roughness:.3}),20);hh.position.set(-.55,1.0,-.25);kit.add(hh);
+for(const [x,z,h] of[[-.98,-1.62,1.28],[-.36,-2.02,1.2]]){const st=cyl(.012,.012,h,M(0x222222));st.position.set(x,SH+h/2,z);S.add(st);}
+// ⑦用：ドラムの真上に照明を吊る鉄骨を2本（カメラはこの間を降りる）
+for(const z of[-1.85,-2.65]){add(box(ROOM_W,.12,.12,truss),0,4.35,z);for(let x=-3;x<=1.5;x+=1.5){add(cyl(.1,.13,.28,M(0x111111,{metalness:.5})),x+(z<-2?.75:0),4.15,z);}}
+const ronArms=ron.userData.up.children.filter(c=>Math.abs(c.rotation.x+1.0)<1e-6);
+// マイクスタンド
+add(cyl(.012,.012,1.55,M(0x111111)),0,SH+.78,-.55);
+
+// 観客 v5c：人の後ろ姿に作り込む（服・肌・髪の色が一人ずつ違う、頭・首・肩・腕・手）。マネキンに見えないように
+const aud=[];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const CLOTH=[0x1b1b1d,0x23262e,0x2c3446,0x3a3f45,0x4a4038,0x3d4a34,0x5a2a2a,0x2f4a66,0x6b6b6b,0x7a2e3a,0x1f3b2c,0x8a7a5a,0x2a2a40];
+const SKIN=[0xc8a088,0xb98a6c,0xa0705a,0xd8b8a0,0x8a5a44,0xe0c0a8];
+const HAIR=[0x1a1410,0x2b1d14,0x3e2a1c,0x5a3e28,0x8a6a40,0xb89a68,0x101010,0x6a3a20];
+const matC={};const mat=c=>matC[c]||(matC[c]=new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0}));
+const SPH=new THREE.SphereGeometry(1,16,12),CYL=new THREE.CylinderGeometry(1,1,1,12);
+const part=(geo,m,sx,sy,sz,x,y,z,parent)=>{const o=new THREE.Mesh(geo,m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);parent.add(o);return o;};
+function makeArm(g,side,sh,len,cloth,skin,sleeve){const pv=new THREE.Group();pv.position.set(side*.2,sh,0);g.add(pv);
+  part(CYL,sleeve?cloth:skin,.048,len*.5,.048,0,-len*.25,0,pv);const el=new THREE.Group();el.position.y=-len*.5;pv.add(el);
+  part(CYL,skin,.04,len*.45,.04,0,-len*.22,0,el);part(SPH,skin,.05,.06,.045,0,-len*.48,0,el);return{pv,el,side};}
+for(let z=.9;z<13;z+=.5)for(let x=-4.9;x<=4.9;x+=.5){if(rnd()<.12)continue;const g=new THREE.Group();
+  const h=1.55+rnd()*.32,w=.88+rnd()*.28,sh=h-.27;
+  const cloth=mat(pick(CLOTH)),skin=mat(pick(SKIN)),hair=mat(pick(HAIR)),sleeve=rnd()<.4;
+  part(CYL,cloth,.17*w,.66,.11*w,0,sh-.34,0,g);                   // 胴（Tシャツ・パーカー）
+  part(SPH,cloth,.23*w,.085,.13*w,0,sh-.02,0,g);                   // 肩
+  if(rnd()<.25)part(SPH,cloth,.15*w,.1,.06,0,sh-.02,-.1,g);        // パーカーのフード
+  part(CYL,skin,.05,.12,.05,0,sh+.06,0,g);                         // 首
+  part(SPH,skin,.1,.12,.11,0,h-.08,0,g);                           // 頭
+  const hr=rnd(),hd=new THREE.Group();hd.position.set(0,h-.08,0);g.add(hd);
+  if(hr<.35)part(SPH,hair,.112,.115,.12,0,.02,-.012,hd);           // 短髪
+  else if(hr<.55){part(SPH,hair,.125,.12,.13,0,.02,-.01,hd);part(SPH,hair,.11,.16,.06,0,-.12,-.07,hd);} // 長い髪
+  else if(hr<.68){part(SPH,hair,.11,.11,.12,0,.02,-.01,hd);part(SPH,hair,.06,.07,.06,0,.0,-.14,hd);}   // 結んだ髪
+  else if(hr<.8){part(SPH,hair,.14,.13,.14,0,.03,-.01,hd);}          // くせ毛
+  else {const cap=mat(pick(CLOTH));part(SPH,cap,.115,.08,.12,0,.05,0,hd);part(CYL,cap,.11,.01,.07,0,.03,.1,hd);} // キャップ
+  hd.rotation.z=(rnd()-.5)*.3;
+  const arms=[];const pose=rnd()<.25?(rnd()<.7?1:2):0;const al=.62+rnd()*.08;const which=rnd()<.5?-1:1;
+  for(const sd of[-1,1]){const A=makeArm(g,sd,sh,al,cloth,skin,sleeve);const raised=pose===2||(pose===1&&sd===which);
+    A.raised=raised;A.base=raised?sd*(2.65+rnd()*.3):sd*.12;A.bend=raised?(.15+rnd()*.55):.25;A.pv.rotation.z=A.base;A.el.rotation.z=-sd*A.bend;arms.push(A);}
+  g.rotation.y=(rnd()-.5)*.6;g.position.set(x+(rnd()-.5)*.25,0,z+(rnd()-.5)*.2);S.add(g);aud.push({g,ph:rnd()*6.28,arms,hd});}
+// 客席に落ちる色の光（ステージ側から観客の髪と肩を縁取る）
+const audL=[];for(let i=0;i<3;i++){const l=new THREE.PointLight(0xffffff,0,9,1.6);l.position.set(-3+i*3,3.6,1.2+i*.3);S.add(l);audL.push(l);}
+const audBack=new THREE.DirectionalLight(0x8090ff,.6);audBack.position.set(0,4,-6);audBack.target.position.set(0,0,6);S.add(audBack);S.add(audBack.target);
+
+// 照明：演奏照明（暗い中の色付きスポット、スモーク、逆光）
+S.add(new THREE.AmbientLight(0x101018,.35));
+const COLS=[0xff2030,0x2050ff,0x20ff60,0xff20c0];
+const beams=[];
+const coneGeo=new THREE.ConeGeometry(1,1,24,1,true);coneGeo.translate(0,-.5,0);
+// 20灯：ステージ前トラス10、奥トラス6、客席上トラス4。角度は固定（振らない）。偶数番と奇数番の10灯ずつが拍ごとに入れ替わる
+const FIX=[];
+for(let i=0;i<10;i++)FIX.push({x:-4.5+i*1.0,z:-.3,y:4.15,rx:.30+(i%3)*.12,rz:(i%2?1:-1)*(.15+(i%4)*.08),len:6,w:.8,sl:true});
+for(let i=0;i<6;i++)FIX.push({x:-3.75+i*1.5,z:-SD+.4,y:4.15,rx:-.25,rz:(i%2?1:-1)*.25,len:6,w:.8,sl:true});
+for(let i=0;i<4;i++)FIX.push({x:-3+i*2,z:4,y:4.3,rx:.9,rz:(i%2?1:-1)*.2,len:9,w:.6,sl:false,aud:true});
+FIX.forEach((f,i)=>{add(cyl(.12,.15,.25,M(0x111111,{metalness:.5})),f.x,f.y+.05,f.z);
+  const mat=new THREE.MeshBasicMaterial({color:COLS[i%4],transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const cone=new THREE.Mesh(coneGeo,mat);cone.scale.set(f.w,f.len,f.w);cone.position.set(f.x,f.y,f.z);cone.rotation.set(f.rx,0,f.rz);S.add(cone);
+  let sl=null;if(f.sl){sl=new THREE.SpotLight(COLS[i%4],0,14,.32,.6,1.2);sl.position.set(f.x,f.y,f.z);S.add(sl);S.add(sl.target);
+    const d=new THREE.Vector3(0,-1,0).applyEuler(cone.rotation);sl.target.position.set(f.x+d.x*5,f.y+d.y*5,f.z+d.z*5);}
+  beams.push({cone,sl,mat,i,grp:i%2,aud:!!f.aud});});
+const back=new THREE.SpotLight(0xffffff,2.2,12,.9,.5,1);back.position.set(0,4.2,-3.2);back.target.position.set(0,1.5,0);S.add(back);S.add(back.target);
+const front=new THREE.SpotLight(0xfff0e0,1.1,20,.5,.8,1);front.position.set(0,4.3,6);front.target.position.set(0,1.8,-1);S.add(front);S.add(front.target);
+const strobe=new THREE.PointLight(0xffffff,0,30);strobe.position.set(0,4,-1);S.add(strobe);
+
+// カメラ軌道：FPV風、客席後方の頭上から蛇行してステージ手前へ
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// ⑦ カメラ：鉄骨の上から真下にフィルインを映し、ステージへ降りて、シンバルの間からJamieの後ろ姿、最後に大勢の観客
+const KEYS=[ // t, 位置, 注視点
+  [0.00,[-1.00,4.85,-2.25],[-1.00,0.0,-2.15]],  // 鉄骨の上から真下（ドラムセット）
+  [0.50,[-1.00,4.80,-2.25],[-1.00,0.0,-2.15]],  // 16.94 フィルの頭：真下から
+  [0.80,[-1.00,4.10,-2.28],[-0.90,0.8,-1.80]],  // 鉄骨の間を降り始める
+  [1.15,[-1.00,2.70,-2.32],[-0.30,2.00,-1.30]], // シンバルの高さへ、前を向き始める
+  [1.40,[-1.00,2.42,-2.30],[ 0.00,2.25,-0.90]], // シンバルの間からJamieの後ろ姿
+  [1.60,[-0.95,2.50,-2.15],[ 1.20,2.00,6.00]],  // 18.01 Jamieの向こうに大勢の観客
+  [4.00,[-0.60,2.60,-1.60],[ 1.00,2.00,8.00]]]; // （使わない区間）ゆっくり前へ
+const V3=a=>new THREE.Vector3(...a);
+function seg(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;return i;}
+// 位置・注視点を Catmull-Rom でなめらかに（キー時刻で区切った3次エルミート）
+function herm(t,idx){const n=KEYS.length;t=clamp(t,0,KEYS[n-1][0]);const i=seg(t);const k0=KEYS[Math.max(i-1,0)],k1=KEYS[i],k2=KEYS[i+1],k3=KEYS[Math.min(i+2,n-1)];
+  const h=k2[0]-k1[0],u=(t-k1[0])/h;const P1=V3(k1[idx]),P2=V3(k2[idx]);
+  const m1=V3(k2[idx]).sub(V3(k0[idx])).multiplyScalar(h/Math.max(k2[0]-k0[0],1e-3));
+  const m2=V3(k3[idx]).sub(V3(k1[idx])).multiplyScalar(h/Math.max(k3[0]-k1[0],1e-3));
+  if(i===0)m1.set(0,0,0); if(i+1===n-1)m2.set(0,0,0);
+  const u2=u*u,u3=u2*u;return P1.multiplyScalar(2*u3-3*u2+1).add(m1.multiplyScalar(u3-2*u2+u)).add(P2.multiplyScalar(-2*u3+3*u2)).add(m2.multiplyScalar(u3-u2));}
+function camAt(t){const p=herm(t,1),q=herm(t,2);return{x:p.x,y:p.y,z:p.z,tx:q.x,ty:q.y,tz:q.z,roll:0}}
+function beatF(t){const b=(t-PH)/BEAT;return{b,frac:((b%1)+1)%1,n:Math.floor(b)}}
+function render(t){const {b,frac,n}=beatF(t);
+  // 照明：灯体は動かさない。拍ごとに10灯ずつ（偶数組／奇数組）が入れ替わり、色も切り替わる。4拍目は全灯が明滅
+  const on=n%2,blink=(n%4===3),env=Math.pow(1-frac,1.5)*.6+.4;
+  beams.forEach(o=>{const lit=blink?(Math.floor(frac*6)%2===0):(o.grp===on);
+    const c=COLS[(Math.floor(o.i/2)+n*(o.grp?1:3))%4];o.mat.color.setHex(c);
+    o.mat.opacity=lit?(o.aud?.08:.13)*env:0;
+    if(o.sl){o.sl.color.setHex(c);o.sl.intensity=lit?4.0*env:0;}});
+  strobe.intensity=(t>=3.2&&t<3.28)?2.5*(1-(t-3.2)/.08):0; // クラッシュの瞬間のストロボ
+  // バンドの縦ノリ（Ronnie ≧ Simon ≫ Ash）
+  const bounce=(amp,sh)=>Math.abs(Math.sin((b+sh)*Math.PI))*amp;
+  const B=band;B.jamie.userData.up.position.y=.86-bounce(.04,0);B.jamie.userData.hd.rotation.x=.08;
+  B.simon.userData.up.position.y=.86-bounce(.07,.1);B.simon.userData.hd.rotation.x=bounce(.45,.1)-.1;
+  B.ash.userData.up.position.y=.86-bounce(.03,.2);B.ash.userData.hd.rotation.x=bounce(.25,.2);
+  B.ronnie.userData.hd.rotation.x=bounce(.5,.05)-.15;
+  if(t>=.5&&t<3.1){const sx=(t-.5)/(BEAT/4);const sw=Math.sin(sx*Math.PI);const bar=((t-.5)%(BEAT*4))/(BEAT*4);
+    B.ronnie.userData.up.rotation.y=.5-bar*1.0;B.ronnie.userData.up.rotation.x=.12;ronArms.forEach((a,i)=>{a.rotation.x=-1.0-(i?sw:-sw)*.55;});}
+  else{B.ronnie.userData.up.rotation.y=0;B.ronnie.userData.up.rotation.x=bounce(.18,.05)-.05;ronArms.forEach((a,i)=>{a.rotation.x=-1.0-Math.abs(Math.sin((b+(i?.5:0))*Math.PI))*.5;});}
+  {const tc=t-3.2;crash.rotation.x=(tc>=0&&tc<.6)?Math.sin(tc*30)*.25*(1-tc/.6):0;}
+  // 観客が跳ねる
+  aud.forEach(a=>{const j=Math.abs(Math.sin((b*.5)*Math.PI+a.ph));a.g.position.y=j*.12;a.hd.rotation.x=Math.sin(b*Math.PI+a.ph)*.18;a.arms.forEach(A=>{const p=Math.sin(b*Math.PI+a.ph);
+    if(A.raised){A.pv.rotation.z=A.base-A.side*p*.18;A.el.rotation.z=-A.side*(A.bend+Math.max(0,p)*.5);}else{A.pv.rotation.z=A.base+A.side*j*.08;}})});
+  audL.forEach((l,i)=>{l.color.setHex(COLS[(i+n)%4]);l.intensity=(blink?(Math.floor(frac*6)%2===0?1:0):((i+n)%2===0?1:.35))*1.6*env;});
+  // カメラ
+  const c=camAt(t);cam.position.set(c.x,c.y,c.z);const dir=new THREE.Vector3(c.tx-c.x,c.ty-c.y,c.tz-c.z).normalize();const k=clamp((-dir.y-.5)/.5,0,1);cam.up.set(0,1-k,k).normalize();cam.lookAt(c.tx,c.ty,c.tz);
+  R.render(S,cam);}
+window.__seek=t=>render(t);render(0);
+</script></body></html>

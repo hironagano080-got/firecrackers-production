@@ -81,5 +81,6 @@
 - 入力: prompts/cut06_prompt_v3.md、⑥-1.png、SM_hook_cut06_previz_ref_v1.mp4、SM_hook_cut06_14.17-18.17s.mp3（ファイル名指定）
 - 結果（Hiro）: プレビズを使う案は成功。照明が拍で激しく明滅し、顔もJamieのまま
 - 問題: Jamieが小さく、画面の上4割ほどが照明。原因はプレビズの構図（画角72度で引きすぎ、Jamieを小さく置いた）にSeedanceが従ったため。⑥-1.pngの寄り具合より、参照動画の構図が勝った
-- 対処案: 編集で1.25倍に切り取る（576×1024を切り出し、ヘッドルームが⑥-1とほぼ同じになる）。試し: /mnt/project-files/saturdays-mine/hooks/SM_hook_cut06_T09_crop125_test.mp4
+- 判定（Hiro 2026-11-29）: 採用。編集で1.25倍に切り取る（元の720×1280から576×1024を x=144, y=256 で切り出し、1080×1920へ）。尺は縮めない（4.06秒・60fps・生成音声のまま）
+- 切り取り済み: SM_hook_cut06_T09_crop125.mp4 https://drive.google.com/file/d/1MIiub4mLVc_FOTCSY-aeu7FDMzhaOsKH/view （高画質版は /mnt/project-files/saturdays-mine/hooks/SM_hook_cut06_T09_crop125_full.mp4）
 - 学び: 参照動画は照明だけの参考と書いても、構図（被写体の大きさ）も引き継がれる。プレビズの構図は参照画像に合わせて作る

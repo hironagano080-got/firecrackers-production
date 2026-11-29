@@ -32,3 +32,11 @@ three.js（0.128.0）で作った簡易3Dのカメラ参照。Seedanceに @動�
 - Hiro指摘：「Phone!」の頭はほぼ曲の最後（19.64のクラッシュ）。花火が上がった瞬間に曲が終わるくらい。反転は肩の上を通り抜けたところから。降りる所はv3のままでよい
 - 変更：反転を本編18.06〜19.09（生成1.62〜2.65秒）に。19.64（生成3.20秒）で白ストロボ＋全灯＋火花4本。18.33〜18.72のブレイクは照明を落としたまま
 - ref: https://drive.google.com/file/d/1kkE1XosPr-cB7sAY6x06JlmKAhwFM6hl/view ／ withsong: https://drive.google.com/file/d/1RoPRIid70JdT4iBlqUdlZWwMyHeSvRQr/view
+
+## ⑦⑧まとめ v5（2026-11-30, cut07-08_flyout_v5.html）
+- Hiro指摘：鉄骨から見下ろすのはやめ、左右のクラッシュシンバルの間から飛び出して始める。飛び抜けてから全員を映すまでを早く（「up」では反転が終わって4人が映っている）。最後に4人全員（Ronnieも）が見えるように。立ち位置は①と同じくらいコンパクトに
+- キメ（19.64「Phone!」）：Ash＝難しい顔のままベースのヘッドを下に振る／Simon＝爽やかな笑顔でピックを振り切り膝を曲げて沈む／Ronnie＝満面の笑みで両手で左右のクラッシュを同時に／Jamie＝体は動かさず叫ぶように歌い切る
+- 軌道：シンバルの間（Jamieの真後ろ、水平）→本編17.5ごろJamieの左肩の上を越えて客席へ→17.5〜18.29で反転→18.29以降は客席の中ほど・やや左の高め（約3.2m）から4人全員、ゆっくり下がる。19.64に白ストロボ＋全灯＋火花4本
+- 左肩越しにしたのは、終点で①と同じくRonnieがJamieの左（向かって左）に見えるようにするため
+- 立ち位置：Ash x=-1.7、Simon x=+1.7（①に合わせて詰めた）、Jamie中央、Ronnieは中央奥
+- ref: https://drive.google.com/file/d/1PdrzVHmb7MkRV_b6qMyx1LHdRvO0b6wi/view ／ withsong: https://drive.google.com/file/d/1tZZJVLxDR7LMcINWby5kHj80U4ct3q3l/view

@@ -6,7 +6,7 @@
 - 参照:
   - @画像1 = ⑤-1.png（開始：客席後方の頭上から、観客のシルエット越しに小さくステージ）
   - @画像2 = ⑤-2.png（終点：ステージ前端の真上から、Jamieのバストアップ）。**v5で終点をバストアップに変更**（cut05_images_v3.md）
-  - @動画1 = SM_hook_cut05_previz_ref_v5b.mp4（3Dプレビズ v5b＝v5の照明とストロボを0.47秒ずらしたもの。カメラの軌道と速さだけを参照させる）https://drive.google.com/file/d/1EqG9je_UYjM4AY6hBNUzEULj4OU167TE/view
+  - @動画1 = SM_hook_cut05_previz_ref_v5c.mp4（3Dプレビズ v5c＝v5bの観客を人の後ろ姿に作り込んだもの。https://drive.google.com/file/d/1no1QAihxpVxEo0uRAOE35gCxv2PK24j-/view 。旧 v5b:カメラの軌道と速さだけを参照させる）https://drive.google.com/file/d/1EqG9je_UYjM4AY6hBNUzEULj4OU167TE/view
   - @音声1 = SM_hook_cut05_9.17-14.17s.mp3 https://drive.google.com/file/d/1L15kF_VKLV5sq_VhXkwVQG7UvY4bD4H_/view
 - 曲つきの確認用: SM_hook_cut05_previz_withsong_v5b.mp4 https://drive.google.com/file/d/1FUnfoS7ZX4yrF8_KyHCTvFpcWkEdkggG/view
 

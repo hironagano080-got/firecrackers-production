@@ -8,7 +8,7 @@
 Audio Influence 80%。いったん v17-1（90%）に決めたあと、同じ歌詞で v17-28 まで回して選び直した。
 歌詞は lyrics.md、設定は style_v17.md。
 
-- タイトル: 検討中（仮: Thanks a Lot, Santa!）
+- タイトル: Don't Let Me Down, Santa（2026-12-24 Hiro決定。制作中の仮題は Thanks a Lot, Santa!）
 - 説明文: Your turn to be Santa, guys!
 
 ## 経過（2026-12-22〜24）

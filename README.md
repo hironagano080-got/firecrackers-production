@@ -31,6 +31,7 @@ songs/
 ## 曲
 - songs/anywhere-from-here/ … 1曲目「Anywhere from Here」（MV、Hooks）
 - songs/saturdays-mine/ … 2曲目「Saturday's Mine」（Suno作曲、Hooks）
+- songs/thanks-a-lot-santa/ … 3曲目「Thanks a Lot, Santa!」（Suno作曲）
 
 ## ルール
 

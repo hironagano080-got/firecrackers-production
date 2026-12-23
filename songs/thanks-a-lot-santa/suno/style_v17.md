@@ -1,7 +1,7 @@
-# スタイルプロンプト（採用テイク v17-1）
+# スタイルプロンプト（採用テイク v17-19）
 
 - カバー元: 「Saturday's Mineのメロディ違い」264bd7df-6770-41d1-840c-83bc130acd18（非公開、Suno v6）
-- モデル v6.1 / 声 Jamie Miller / Audio Influence 90% / Variety 0
+- モデル v6.1 / 声 Jamie Miller / Audio Influence 80% / Variety 0
 
 ## スタイル
 

@@ -1,4 +1,4 @@
-# Thanks a Lot, Santa! 歌詞（確定版 v17）
+# Don't Let Me Down, Santa 歌詞（確定版 v17、旧題 Thanks a Lot, Santa!）
 
 2026-12-23 確定。字下げの行は和訳。
 

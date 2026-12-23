@@ -7,6 +7,9 @@
 **v17-1**（2026-12-23 Hiro決定）: https://suno.com/song/5aeed8b7-8429-4638-b2a8-2691ad9d29f2
 歌詞は lyrics.md、設定は style_v17.md。
 
+- タイトル: Thanks a Lot, Santa!
+- 説明文: Your turn to be Santa, guys!
+
 ## 経過（2026-12-22〜23）
 
 | 版 | 変えたこと | Hiroの評価 |
